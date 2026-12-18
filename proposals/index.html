@@ -267,8 +267,10 @@
             <input id="f-instagram" name="instagram" type="text" placeholder="@yourhandle" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100">
           </div>
           <div class="field">
-            <label for="f-phone">Phone <small>(optional)</small></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-phone-hint" maxlength="30">
+            <small class="field__hint" id="f-phone-hint">So I can text you if my email lands in spam.</small>
+            <span class="field__err" aria-live="polite"></span>
           </div>
           <div class="field">
             <label for="f-session">Session type</label>
