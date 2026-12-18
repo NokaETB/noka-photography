@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nokaphotography.com/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://nokaphotography.com/images/hero-desktop-gulls.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/hero-mobile-coat.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/intro-01.jpg</image:loc></image:image>
@@ -140,7 +140,7 @@
   </url>
   <url>
     <loc>https://nokaphotography.com/headshots/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://nokaphotography.com/images/studio-09.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/studio-03.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/studio-08.jpg</image:loc></image:image>
