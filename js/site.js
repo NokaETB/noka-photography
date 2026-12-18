@@ -470,17 +470,19 @@
   var messages = {
     name: 'Please tell me your name.',
     email: 'Please enter a valid email address.',
+    phone: 'Please add a phone number so I can text you.',
     session: 'Please choose a session type.',
     message: 'Tell me a little about your idea.'
   };
 
   function validate() {
     var ok = true;
-    ['name', 'email', 'session', 'message'].forEach(function (k) {
+    ['name', 'email', 'phone', 'session', 'message'].forEach(function (k) {
       var input = form.elements[k];
       var wrap = input.closest('.field');
       var err = $('.field__err', wrap);
-      var bad = !input.value.trim() || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim()));
+      var bad = !input.value.trim() || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) ||
+        (k === 'phone' && input.value.replace(/\D/g, '').length < 10);
       wrap.classList.toggle('has-error', bad);
       input.setAttribute('aria-invalid', String(bad));
       if (err) err.textContent = bad ? messages[k] : '';

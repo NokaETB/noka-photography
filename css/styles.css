@@ -452,6 +452,7 @@ html.js .faq__item.is-open .faq__a { grid-template-rows: 1fr; visibility: visibl
 .field input:focus, .field select:focus, .field textarea:focus { outline: 0; border-color: var(--paper); }
 .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: #d9a3a3; }
 .field__err { min-height: 1em; font-size: .78rem; color: #e2b4b4; }
+.field__hint { font-size: .78rem; line-height: 1.4; color: var(--mute); }
 .field--hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form__foot { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
 .form__status { font-size: .92rem; color: var(--mute); max-width: 40ch; }
