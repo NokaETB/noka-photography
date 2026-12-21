@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nokaphotography.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://nokaphotography.com/images/hero-desktop-gulls.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/hero-mobile-coat.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/intro-01.jpg</image:loc></image:image>
@@ -112,6 +112,26 @@
     <image:image><image:loc>https://nokaphotography.com/images/business-10.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/business-11.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/business-12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://nokaphotography.com/proposals/</loc>
