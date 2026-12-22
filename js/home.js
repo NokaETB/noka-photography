@@ -108,12 +108,12 @@ function shutter({n,draw,show,roll,range,limit,rate=3.2}){
   addEventListener('resize',paintAll);show(0);paintAll();wake()}
 // Concepts O, P, Q: the opening, plus the few moving parts their lower pages share.
 const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches,wide=matchMedia('(min-width:1001px),(min-width:701px) and (orientation:landscape)');
-// line, session, page colour, ink over the photograph's empty area; same order as the film placements
+// line, session, page colour, ink over the photograph's empty area (a second ink where the wide crop needs the other one); same order as the film placements
 function opening(...own){
   const first=['Hold still.','','#e9b79a','#000'],T=own.length>1?[first,...own]:[first,['You, last light.','Signature Session','#ffc873','#000'],['You two,\nand that veil.','Couples','#cfd8e4','#000'],['Snow day.','Editorial Session','#2b4fc4','#fff'],['You, lost in thought.','Signature Session','#e4e4e8','#000'],...own];
   const stage=$('.stage'),count=$('.count'),root=document.documentElement.style,ink=c=>{root.setProperty('--shot',c);root.setProperty('--ring',c);root.setProperty('--inv',c==='#000'?'#fff':'#000')};let at=0;
   shutter({n:T.length,limit:1650,rate:own.length>1?4.4:3.2,draw:film($('.stage .win'),MINE.film,'(max-width:700px) 230vw, 100vw'),roll(ms){if(!stage.classList.contains('rolling')){stage.classList.add('rolling');const c=T[at%(T.length-1)+1][2];paint(c);ink(inkOn(hex(c)))}count.textContent=Math.max(1,3-Math.floor(ms/550))},
-    show(i){at=i;const[a,,c,k]=T[i];stage.classList.remove('rolling');paint(c);ink(k);$('.say').textContent=a;$('#ask').textContent=i?'Ask for this':'Ask for a shoot'}});
+    show(i){at=i;const[a,,c,k,w]=T[i];stage.classList.remove('rolling');paint(c);ink(wide.matches&&w||k);$('.say').textContent=a;$('#ask').textContent=i?'Ask for this':'Ask for a shoot'}});
   $('#ask').onclick=()=>{if(at)carry({title:T[at][0],session:T[at][1],text:T[at][0]+' ',photos:[MINE.film[at]]})};
 }
 const rooms=[...document.querySelectorAll('.rates li')],openRoom=li=>$('[data-gallery]',li).click();
@@ -127,10 +127,10 @@ const onScroll=fn=>{let r=0;const go=()=>r||=requestAnimationFrame(()=>{r=0;fn()
 function chase(draw,ms=70){let now=null,goal,raf=0,last=0;const run=t=>{const dt=Math.min(50,t-last||16);last=t;let far=0;now=now.map((v,i)=>{const d=goal[i]-v;far=Math.max(far,Math.abs(d));return Math.abs(d)<.1?goal[i]:v+d*(1-Math.exp(-dt/ms))});draw(now);raf=far<.1?0:requestAnimationFrame(run)};
   return(to,jump)=>{goal=to;if(!now||jump)now=[...to];if(!raf){last=0;raf=requestAnimationFrame(run)}}}
 {
-  opening(['You, last light.','Signature Session','#ffc873','#000'],['The deep end.','Editorial Session','#0f5a6b','#fff'],['You two,\nand that veil.','Couples','#cfd8e4','#000'],['All gold.','Signature Session','#f0c25a','#000'],['Fall.','Editorial Session','#8fbce2','#000'],
-    ['Just you two.','Couples','#d9762b','#fff'],['Snow day.','Editorial Session','#2b4fc4','#fff'],['Somebody\ncan fly.','Family','#f6d987','#000'],['That look.','Signature Session','#5c4a2e','#fff'],['Get in,\nit\'s cold.','Couples','#8fb6c6','#000'],
-    ['You, lost in thought.','Signature Session','#e4e4e8','#000'],['Slow\nnight.','Editorial Session','#b8650f','#fff'],['Dance.','Event','#6b2737','#fff'],['Let the tide\ncome in.','Signature Session','#b7cfe2','#000'],['Own it.','Signature Session','#c4c4c4','#fff'],
-    ['Stay up late.','Editorial Session','#c94a16','#fff'],['Go on, laugh.','Signature Session','#2f5a36','#fff'],['Shoes off.','Event','#f3c6d2','#000']);
+  opening(['You, last light.','Signature Session','#ffc873','#000'],['Your move.','Couples','#d98a4a','#000'],['The deep end.','Editorial Session','#0f5a6b','#fff'],['All five\nof you.','Editorial Session','#6b3f1c','#fff'],['You two,\nand that veil.','Couples','#cfd8e4','#000'],['Your serve.','Signature Session','#a9c28f','#000','#fff'],['All gold.','Signature Session','#f0c25a','#000'],['Look up.','Editorial Session','#0b5a86','#fff'],['Fall.','Editorial Session','#8fbce2','#000'],
+    ['Gloves up.','Editorial Session','#3a352c','#fff'],['Just you two.','Couples','#d9762b','#fff'],['Good jeans.','Signature Session','#e6cdb8','#000'],['Snow day.','Editorial Session','#2b4fc4','#fff'],['Somebody\ncan fly.','Family','#f6d987','#000'],['Take your\ntime.','Editorial Session','#b5523c','#000'],['That look.','Signature Session','#5c4a2e','#fff'],['Blue sky\nday.','Signature Session','#2f6fc4','#fff'],['Get in,\nit\'s cold.','Couples','#8fb6c6','#000'],
+    ['Make a wish.','Signature Session','#d8c08a','#000'],['You, lost in thought.','Signature Session','#e4e4e8','#000'],['Game day.','Event','#6f9be0','#000'],['Slow\nnight.','Editorial Session','#b8650f','#fff'],['Dance.','Event','#6b2737','#fff'],['Sun\'s out.','Signature Session','#f3e27a','#000','#fff'],['Let the tide\ncome in.','Signature Session','#b7cfe2','#000'],['Solid as\na rock.','Signature Session','#3fbf8f','#000','#fff'],['Own it.','Signature Session','#c4c4c4','#fff'],
+    ['Everybody\nup.','Family','#d9c7a8','#000'],['Stay up late.','Editorial Session','#c94a16','#fff'],['Go on, laugh.','Signature Session','#2f5a36','#fff'],['Shoes off.','Event','#f3c6d2','#000']);
   // the frame holds one photograph; the session nearest the middle of the screen opens over it like an iris
   const shoot=$('.shoot'),view=$('.view'),shots=rooms.map(li=>{const p=$('picture',li).cloneNode(true);p.removeAttribute('data-slot');$('img',p).alt='';view.append(p);return p});let now=-1;
   shots[0].classList.add('on');shoot.classList.add('live');view.onclick=()=>openRoom(rooms[now]);

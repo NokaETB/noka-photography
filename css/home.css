@@ -81,8 +81,9 @@ html{-webkit-tap-highlight-color:transparent}
 .hi{margin:0}.hi figcaption{padding-top:14px;max-width:32em}
 .cur{position:fixed;left:0;top:0;z-index:30;pointer-events:none;opacity:0}.cur.on{opacity:1}
 @media(max-width:1000px) and (orientation:portrait),(max-width:700px){.text{padding-top:calc(var(--bar) + 14px);padding-bottom:max(16px,env(safe-area-inset-bottom))}.text .say{font-size:min(13vw,100px)}.trig{align-self:stretch;gap:18px}.stage .solid{flex:1}
-  .count{place-items:start center;padding-top:calc(var(--bar) + 12px);font-size:36svh}
   .how3 ol{display:block;margin-top:40px}.how3 li{display:grid;grid-template-columns:31vw 1fr;align-items:end;margin-bottom:44px}.how3 i{font-size:44vw}.how3 p{margin:0}}
+/* upright screens: the number sits centred between the header and the closed iris, whose radius is 20vmin */
+@media(max-width:1000px) and (orientation:portrait){.count{inset:var(--bar) 0 calc(50% + 20vmin);padding:0;place-items:center;letter-spacing:0;font-size:min(36svh,(50svh - 20vmin - var(--bar) - 32px)/.72)}}
 @media(max-height:520px) and (min-width:701px){.text{padding-block:calc(var(--bar) + 4px) 12px}.text .say{font-size:40px}}
 @media print{.cur{display:none}}
 /* Concept O, "Three, two, one: in focus". One photograph stays in frame while the sessions pass, and the pointer is an autofocus frame. */
