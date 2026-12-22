@@ -71,10 +71,10 @@ html{-webkit-tap-highlight-color:transparent}
 .stage{height:100svh;padding:0;user-select:none;-webkit-user-select:none}
 /* the number exists only while the shutter is held, so it can never share the screen with the title */
 .count{position:absolute;inset:0;display:grid;place-items:center end;padding:var(--bar) var(--g) 0;font-size:min(96svh,64vw);font-weight:300;letter-spacing:-.07em;line-height:.8;visibility:hidden}.rolling .count{visibility:visible}
-.stage .win{position:absolute;inset:0}.text{position:absolute;inset:0;padding:calc(var(--bar) + 4vh) var(--g) 34px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;color:var(--ink)}.text>*{pointer-events:auto}
+.stage .win{position:absolute;inset:0}.text{position:absolute;inset:0;padding:calc(var(--bar) + 4vh) var(--g) 34px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;color:var(--shot)}.text>*{pointer-events:auto}
 .fade{transition:opacity .45s .12s}.rolling .fade{opacity:0;visibility:hidden;transition:none}
 .text .say{font-size:clamp(46px,min(7.6vw,16svh),170px);max-width:7.6em}.trig{display:flex;align-items:center;gap:26px;align-self:flex-start}
-#shut{color:var(--ring)}.bar:not(.past){color:var(--ink)}.stage .solid,.bar:not(.past) .go{background:var(--ink);color:var(--inv)}
+#shut{color:var(--ring)}.bar:not(.past){color:var(--shot)}.stage .solid,.bar:not(.past) .go{background:var(--shot);color:var(--inv)}
 .rates{scroll-margin-top:calc(var(--bar) + 24px)}.rates h2{padding:0 var(--g);max-width:12em}.rates li picture{cursor:pointer}.rates b{font-size:clamp(20px,1.7vw,28px);margin:14px 0 12px}
 .rates li>div{align-items:center;margin-top:16px;gap:10px 26px}.rates li a.plain{background:#000;color:#fff;text-decoration:none;padding:0 22px;min-height:48px;display:inline-flex;align-items:center}.rates li a.plain:hover{text-decoration:underline}
 .how3{padding:13vh var(--g)}.how3 h2{font-size:clamp(40px,5.4vw,100px)}.how3 ol{display:grid;grid-template-columns:repeat(3,1fr);gap:0 3vw;margin-top:7vh}.how3 i{display:block;font-style:normal;font-weight:300;font-size:min(30vw,440px);letter-spacing:-.07em;line-height:.8;color:#e8231a}.how3 p{max-width:19em;margin-top:34px;font-size:clamp(18px,1.4vw,22px)}
