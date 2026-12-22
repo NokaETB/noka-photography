@@ -24,7 +24,7 @@ window.NOKA = {
 
   /* ------------------------------------------------------------------
      2. INVESTMENT / PRICING
-     2027 rates (from Zach's 2027 pricing sheet, Nov 1, 2026).
+     2027 rates (Zach's approved list, Dec 22, 2026).
      For a custom quote, set prefix to "" and price to "Custom Quote".
      session: the inquiry-form option the "Inquire" link picks (defaults to name).
      cta: false hides the "Inquire" link (used for add-ons).
@@ -59,7 +59,7 @@ window.NOKA = {
       name: "Mini Session",
       note: "Seasonal outdoor dates only. 25 minutes, 10 edited images. Dates announced on Instagram.",
       prefix: "",
-      price: "$250"
+      price: "$300"
     },
     {
       name: "Portrait Add-ons",
@@ -75,10 +75,29 @@ window.NOKA = {
       price: "$850"
     },
     {
+      name: "Elopement",
+      note: "For small ceremonies with fewer than 10 people. 2 hours of coverage and 125+ photos.",
+      prefix: "",
+      price: "$1,600"
+    },
+    {
       name: "Family",
-      note: "Best for your yearly family photos and holiday cards. 1 hour at one location of your choice for up to 5 people, a minimum of 30 fully edited photos and an online gallery in 7 days. Or, for bigger families and multi-generation photos: 2 hours, two locations, up to 8 people and a minimum of 50 photos for $1,050. Each additional person is $30.",
+      note: "Best for your yearly family photos and holiday cards. 1 hour at one location of your choice for up to 5 people, a minimum of 30 fully edited photos and an online gallery in 7 days. Or, for multi-generation photos and more variety: 2 hours, two locations and a minimum of 50 photos for $1,000. Both cover up to 5 people, and each extra person is $30.",
       prefix: "Starting at",
-      price: "$850"
+      price: "$700"
+    },
+    {
+      name: "Maternity",
+      note: "1 hour, or 2 hours for $900. Your partner is included, so bring them into the photos.",
+      prefix: "Starting at",
+      price: "$600"
+    },
+    {
+      name: "Boudoir / Glam",
+      note: "1 hour, or 2 hours for $800. I direct every pose, so all you have to do is show up.",
+      prefix: "Starting at",
+      price: "$500",
+      session: "Boudoir"
     },
     {
       name: "Graduation",
