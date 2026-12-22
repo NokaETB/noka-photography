@@ -7,7 +7,7 @@ Run from the repo root after changing prices, reviews or FAQs:  python3 tools/se
 import html, json, re, subprocess
 
 SITE = 'https://nokaphotography.com/'
-home = open('index.html', encoding='utf-8').read()
+home = open('tools/service-template.html', encoding='utf-8').read()
 cfg = json.loads(subprocess.check_output(['node', '-e', '''
 const fs=require("fs"),vm=require("vm");const w={};
 vm.runInNewContext(fs.readFileSync("js/content.js","utf8"),{window:w});

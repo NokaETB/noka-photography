@@ -25,7 +25,7 @@ var reviews = CFG.testimonials.map(function (t, i) {
     '<figcaption class="quote__by"><strong>' + esc(t.name) + '</strong>' + esc(t.detail || '') + '</figcaption></figure>';
 }).join('\n');
 
-var file = path.join(root, 'index.html');
+var file = path.join(root, 'tools/service-template.html');
 var html = fs.readFileSync(file, 'utf8');
 function fill(name, body) {
   var re = new RegExp('(<!-- prerender:' + name + ' -->)[\\s\\S]*?(\\s*<!-- /prerender:' + name + ' -->)');

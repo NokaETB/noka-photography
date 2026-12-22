@@ -2,6 +2,11 @@
 
 A fast, static website (HTML, CSS, JavaScript — no frameworks, no build step).
 
+## The homepage (In focus)
+
+`index.html`, `css/home.css`, `js/home.js` and `img/` are the homepage. Its prices, reviews and questions are typed directly in `index.html`.
+Everything below about `js/content.js`, `css/styles.css` and `images/` now applies to the proposals, family and headshots pages. After a change there, run `node tools/prerender.js` and `python3 tools/service-pages.py`, and make the same price change in `index.html` (page text and the structured data at the top).
+
 ## Folder layout
 
 ```
