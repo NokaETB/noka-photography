@@ -1,4 +1,4 @@
-"""Builds the service pages (proposals/, family/, headshots/) from index.html and js/content.js.
+"""Builds the service pages (portraits/, maternity/, boudoir/, proposals/, family/, headshots/) from index.html and js/content.js.
 
 Prices, reviews, FAQ answers, the nav, footer and inquiry form are copied from the homepage
 so they never drift. Page copy, photos and which prices/reviews/FAQs each page shows are below.
@@ -21,7 +21,7 @@ def between(start, end):
 def to_home(block):
     # In-page links on the homepage become links back to it; #inquire stays on this page.
     block = re.sub(r'href="#(?!inquire")([^"]*)"', lambda m: 'href="../#%s"' % m.group(1) if m.group(1) != 'top' else 'href="../"', block)
-    return re.sub(r'href="(proposals|family|headshots)/"', r'href="../\1/"', block)
+    return re.sub(r'href="(portraits|maternity|boudoir|proposals|family|headshots)/"', r'href="../\1/"', block)
 
 nav = to_home(between('  <!-- ======================= COMPONENT: NAVIGATION', '  </div>\n\n  <main'))[:-len('\n\n  <main')]
 footer = to_home(between('  <!-- ======================= 12. COMPONENT: FOOTER', '  </footer>'))
@@ -38,9 +38,68 @@ invest_note = re.search(r'          <p class="invest__note reveal">.*?</p>\n', b
 biz = dict(re.findall(r'<h3 class="price-row__name">([^<]*)</h3><div class="price-row__price">(?:<span>[^<]*</span>)?<strong>[^<]*</strong></div><p class="price-row__note">([^<]*)</p>', between('<section class="section section--ink2 invest biz"', '</section>')))
 
 PAGES = [
+  dict(slug='portraits', session='Signature Session',
+    title='Rhode Island Portrait Photographer | Providence | Noka Photography',
+    desc="Directed portrait sessions in Providence and across Rhode Island. No modeling experience needed. One hour and 25 edited images for $500, in 5 to 7 days.",
+    kicker=('Providence / Rhode Island', 'Portrait photographer'),
+    h1='Rhode Island<br><em>portrait photography.</em>',
+    lede="First shoot, birthday shoot, or the wild idea sitting in your camera roll. You bring the personality. I'll handle the rest.",
+    hero=('img/redhead-1200.webp', 'Woman with long copper curls and freckles, chin on her hand, in front of blue water', '50% 45%'),
+    og='images/portrait-05.jpg',
+    service='Portrait photography',
+    statement="You don't need to know how to pose.<em>You need to show up.</em>",
+    body=["We plan it by DM before the day: mood board, outfits, location. Then I direct you the whole way through, so you're never left guessing what to do with your hands.",
+          "Beaches, fields, downtown Providence, a corner store with good light. Pick somewhere that means something to you, or I'll suggest a spot that suits the look. Every final image is fully retouched."],
+    steps=[('Plan the concept', 'Mood board, outfits, location'), ('A directed shoot', 'I guide every pose'), ('Full retouching', 'On every final image'), ('A private gallery', 'In 5 to 7 days')],
+    gallery=[('img/curls-close-1200.webp', 'Close portrait of a woman with dark curls in warm light'), ('portrait-05.jpg', 'Curly-haired woman on an ocean cliff'), ('img/smoke-suit-1200.webp', 'Black and white portrait of a man in a pale suit exhaling smoke'), ('portrait-03.jpg', 'Smiling portrait with long blonde waves in a fall field'), ('img/hair-river-1200.webp', 'Woman with purple hair half submerged, her face reflected in dark water'), ('portrait-09.jpg', 'Blowing a bubble gum bubble in a corner store'), ('img/lattice-1200.webp', 'Close portrait with patterned lattice shadow falling across the face'), ('portrait-04.jpg', 'Golden hour portrait in a leather coat, sun flare through trees'), ('portrait-10.jpg', 'Sparkly dress and birthday cake in a glowing hallway')],
+    gallery_head='Soft light,<br><em>loud personality.</em>',
+    price_rows=[('Signature Session', 'Signature Session'), ('Editorial Session', 'Editorial Session'), ('Premium Editorial Concept', 'Premium Editorial Concept'), ('Mini Session', 'Mini Session')],
+    reviews_head='In their <em>own words.</em>',
+    reviews=[('Danielle', 'First Photoshoot'), ('Tianna', 'Portrait Session · Narragansett'), ('Gilana', 'Portrait Session · Narragansett')],
+    faqs=['Do you help with posing?', 'Can I request a specific concept?', 'Can I choose my own location?', 'How many photos do I receive?', 'How long does editing take?', 'Do you travel?', 'What if I need to reschedule?'],
+  ),
+  dict(slug='maternity', session='Maternity',
+    title='Rhode Island Maternity Photographer | Noka Photography',
+    desc="Maternity photos in Providence and across Rhode Island, on the beach, in a garden or at home. Your partner is included and I direct every pose. From $600.",
+    kicker=('Providence / Rhode Island', 'Maternity photographer'),
+    h1='Rhode Island<br><em>maternity photography.</em>',
+    lede="You're growing a whole person. The least I can do is make you look as incredible as that is.",
+    hero=('maternity-01.jpg', 'Expecting mom in a white floral dress looking down at her bump beneath a stone garden arch', '50% 60%'),
+    service='Maternity photography',
+    statement="Just you, or the two of you.<em>Soon to be more.</em>",
+    body=["Your partner is included, so bring them into the photos. I direct every pose for both of you, and nobody needs modeling experience.",
+          "The beach at sunset, a garden, your own kitchen. Pick somewhere that means something to you, or I'll suggest a spot and check the light beforehand. Once the baby's here, <a href=\"../family/\">family and newborn photos</a> are the next chapter."],
+    steps=[('Plan it together', 'Location, outfits, mood'), ('A relaxed, directed shoot', 'I guide every pose'), ('Your partner included', 'No extra charge'), ('Full retouching', 'On every photo you receive')],
+    gallery=[('maternity-03.jpg', 'Dad-to-be in a navy cap kneeling with his hands on her bump in a garden'), ('maternity-06.jpg', 'Maternity portrait at sunset, cradling her bump in a white skirt as the waves roll in'), ('maternity-02.jpg', "Couple's hands making a heart over her baby bump on a white floral dress"), ('maternity-07.jpg', 'Black and white maternity photo of a couple on the beach, his hand on her bump'), ('maternity-04.jpg', 'Sunlit maternity portrait in a white crop top and jeans under a stone arch'), ('maternity-08.jpg', 'Maternity portrait on a picnic blanket beneath a clothesline of baby onesies and a sonogram'), ('maternity-05.jpg', 'Expecting couple in their kitchen, her hand on her bump in a white cable-knit dress'), ('family-04.jpg', 'Maternity silhouette against a red sunset'), ('family-05.jpg', 'Maternity portrait on the beach at sunset')],
+    gallery_head='The before,<br><em>beautifully.</em>',
+    price_rows=[('Maternity', 'Maternity'), ('Family', 'Family')],
+    reviews_head='In their <em>own words.</em>',
+    reviews=[('Mercedes', 'Portrait Sessions · Newport')],
+    faqs=[('Can my partner be in the photos?', 'Yes. Your partner is included in every maternity session at no extra charge.'), 'Do you help with posing?', 'Can I choose my own location?', 'Do you travel?', 'What if I need to reschedule?'],
+  ),
+  dict(slug='boudoir', session='Boudoir',
+    title='Rhode Island Boudoir Photographer | Noka Photography',
+    desc="Boudoir photography in Providence and across Rhode Island. Respectful, fully directed sessions, no experience needed. One hour for $500, two hours for $800.",
+    kicker=('Providence / Rhode Island', 'Boudoir photographer'),
+    h1='Rhode Island<br><em>boudoir photography.</em>',
+    lede="For a partner, for an anniversary, or for absolutely nobody but you.",
+    hero=('boudoir-03.jpg', 'Black lace slip in front of a gold-framed mirror', '50% 45%'),
+    og='images/boudoir-08.jpg',
+    service='Boudoir photography',
+    statement="Nervous is normal.<em>It doesn't last long.</em>",
+    body=["I direct every pose, so all you have to do is show up. You decide what you wear and how much you show, and we agree on the mood before the day.",
+          "Soft and romantic, dark and moody, a clawfoot tub or a pair of red heels. Send me reference photos and we'll plan around them. Every final image is retouched."],
+    steps=[('Plan the mood', 'Outfits, setting, references'), ('Every pose directed', 'No experience needed'), ('Your comfort first', 'You set the limits'), ('Full retouching', 'On every photo you receive')],
+    gallery=[('boudoir-07.jpg', 'Laughing in a clawfoot tub by the bathroom window'), ('boudoir-02.jpg', 'Wrapped in a floral sheet on a bed beside a palm, soft window light'), ('boudoir-08.jpg', 'Copper satin slip and robe in a home kitchen'), ('boudoir-10.jpg', 'Red stockings and heels kicked up over a cream sofa'), ('boudoir-01.jpg', 'Red lace lingerie on a red blanket scattered with pink roses'), ('boudoir-05.jpg', 'Black and white, resting on white pillows and sheets'), ('boudoir-04.jpg', 'Glasses and an open black shirt in warm late-day window light'), ('boudoir-12.jpg', 'White lace, seated on the floor of a bright room with white shelves'), ('boudoir-11.jpg', 'Black bra and open jacket against city lights at night')],
+    gallery_head='Main character<br><em>energy.</em>',
+    price_rows=[('Boudoir / Glam', 'Boudoir')],
+    reviews_head='What clients <em>say.</em>',
+    reviews=[('Brianne', 'Portrait Session · Rhode Island'), ('Isabella', 'Portrait Sessions · Rhode Island')],
+    faqs=[('Will my photos be posted online?', 'Not if you’d rather keep them private. Just let me know and I won’t share them.'), 'Do you help with posing?', 'Can I request a specific concept?', 'Can I choose my own location?', 'Do you travel?', 'What if I need to reschedule?'],
+  ),
   dict(slug='proposals', session='Proposal',
-    title='Rhode Island Proposal Photographer | Noka Photography',
-    desc="Planning a proposal in Rhode Island? Zach Noka stays out of sight, catches the yes, then photographs you two after. Proposal sessions from $600.",
+    title='Secret Proposal Photographer in Rhode Island | Noka Photography',
+    desc="Planning a proposal in Rhode Island? I help pick the spot and timing, stay hidden, catch the yes in focus, then shoot 15 minutes of you two. From $600.",
     kicker=('Rhode Island', 'Proposal photographer'),
     h1='Rhode Island<br><em>proposal photography.</em>',
     lede="You plan the question. I'll be the guy hiding behind a rock, trying not to cry, and making sure the moment is actually in focus.",
@@ -58,8 +117,8 @@ PAGES = [
     faqs=['Can I choose my own location?', 'How many photos do I receive?', 'How long does editing take?', 'Do you travel?', 'What if I need to reschedule?'],
   ),
   dict(slug='family', session='Family',
-    title='Rhode Island Family Photographer | Maternity &amp; Newborn | Noka Photography',
-    desc="Family, maternity and newborn photos in Rhode Island by Zach Noka. Directed, relaxed sessions on the beach, in a field or in studio. Family from $700.",
+    title='Rhode Island Family &amp; Maternity Photographer | Noka Photography',
+    desc="Relaxed family, maternity and newborn sessions in Rhode Island. I direct every pose, so nobody has to. 30+ fully edited photos in 7 days. Family from $700.",
     kicker=('Rhode Island', 'Family / Maternity / Newborn'),
     h1='Rhode Island<br><em>family photography.</em>',
     lede="Real hugs, little ones who won't sit still, and photos you'll actually want on the wall.",
@@ -67,18 +126,18 @@ PAGES = [
     service='Family photography',
     statement="Nobody has to know how to pose.<em>That's my job.</em>",
     body=["I direct the whole session, so you can stop wrangling and actually be in the photos. You don't need any modeling experience, and neither do the kids.",
-          "Beaches, fields, your own neighborhood or the studio. Expecting? Maternity sessions and newborn photos are part of the family work too."],
+          "Beaches, fields, your own neighborhood or the studio. Expecting? <a href=\"../maternity/\">Maternity sessions</a> and newborn photos are part of the family work too."],
     steps=[('Plan it together', 'Location, outfits, mood'), ('A relaxed, directed shoot', 'I guide every pose'), ('Full retouching', 'On every photo you receive'), ('A private gallery', 'Within 7 days')],
     gallery=[('family-03.jpg', 'Young family with two little ones in fall leaves'), ('family-05.jpg', 'Maternity portrait on the beach at sunset'), ('family-08.jpg', 'Newborn asleep in a crib beside a teddy bear'), ('family-01.jpg', 'Mom and daughter walking into the ocean at sunset'), ('family-10.jpg', 'Mom, dad and daughter together in a green field'), ('family-04.jpg', 'Maternity silhouette against a red sunset'), ('family-09.jpg', 'Dad lifting the baby overhead while mom laughs, studio family portrait'), ('family-06.jpg', 'Three kids in matching striped shirts on a stone wall'), ('family-11.jpg', 'Mom and two sons dressed for the holidays on a covered bridge')],
     gallery_head='Your people,<br><em>at their best.</em>',
-    price_rows=[('Family', 'Family')],
+    price_rows=[('Family', 'Family'), ('Maternity', 'Maternity')],
     reviews_head='In their <em>own words.</em>',
     reviews=[('Mercedes', 'Portrait Sessions · Newport')],
     faqs=['Do you help with posing?', 'Can I choose my own location?', 'How many photos do I receive?', 'How long does editing take?', 'Do you travel?', 'What if I need to reschedule?'],
   ),
   dict(slug='headshots', session='Headshots',
     title='Headshot, Branding &amp; Business Photographer in Rhode Island | Noka Photography',
-    desc="Headshots, team headshots at your office, business events and brand photography in Providence and across Rhode Island. Headshots from $200, teams $175 per person.",
+    desc="Professional headshots, team headshots at your office, business events and brand photography in Providence and across Rhode Island. Headshots from $200, teams $175 per person.",
     kicker=('Providence / Rhode Island', 'Headshots &amp; business'),
     h1='Headshots &amp; business<br><em>photography in Rhode Island.</em>',
     lede="Look like you mean business. Headshots for you or your whole team, events captured with actual energy, and images for your brand.",
@@ -88,7 +147,7 @@ PAGES = [
     body=["Same direction and full retouching every client gets, whether it's one new headshot for LinkedIn or the whole team at your office.",
           "Restaurants and caf&eacute;s, salons and barbershops, boutiques, auto shops and local brands: I also shoot events and brand content. Businesses can pay by invoice. You get a written quote up front and an itemized invoice, and how you'll use the photos is agreed before the shoot."],
     steps=[('Individual headshots', 'From $200'), ('Team headshots', '$175 per person, 3 or more'), ('Business events', 'From $950'), ('Brand &amp; campaign', 'From $950')],
-    gallery=[('studio-03.jpg', 'Studio portrait of a man, hand on face'), ('studio-08.jpg', 'Holding nail color swatches over one eye, studio portrait'), ('studio-05.jpg', 'Black and white studio portrait on a stool'), ('studio-01.jpg', 'Laughing studio portrait in ripped jeans'), ('signature-02.jpg', 'Editorial portrait in a leather jacket, looking up at the camera'), ('studio-02.jpg', 'Standing with a guitar in the studio, cream outfit')],
+    gallery=[('studio-03.jpg', 'Studio headshot of a man, hand on face'), ('studio-08.jpg', 'Holding nail color swatches over one eye, studio portrait'), ('studio-05.jpg', 'Black and white studio headshot on a stool'), ('studio-01.jpg', 'Laughing studio portrait in ripped jeans'), ('signature-02.jpg', 'Editorial portrait in a leather jacket, looking up at the camera'), ('studio-02.jpg', 'Standing with a guitar in the studio, cream outfit')],
     gallery_head='Clean, confident<br><em>and actually you.</em>',
     price_rows=[('Headshots', 'Headshots'), ('Team Headshots', 'Headshots'), ('Business Events', 'Event'), ('Brand &amp; Campaign', 'Business / Brand')],
     reviews_head='What clients <em>say.</em>',
@@ -96,7 +155,7 @@ PAGES = [
     faqs=['How long does editing take?', 'Do you travel?', 'What can I do with my photos?', 'What if I need to reschedule?'],
   ),
 ]
-NAMES = {'proposals': 'Proposals', 'family': 'Family, maternity &amp; newborn', 'headshots': 'Headshots &amp; business'}
+NAMES = {'portraits': 'Portraits', 'maternity': 'Maternity', 'boudoir': 'Boudoir', 'proposals': 'Proposals', 'family': 'Family &amp; newborn', 'headshots': 'Headshots &amp; business'}
 
 def price_row(name, session):
     if name in prices:
@@ -105,7 +164,7 @@ def price_row(name, session):
         note, quote = esc(p['note']), 'quote' in p['price'].lower()
     else:  # business rows live only in the homepage's For Businesses section
         m = re.search(r'<h3 class="price-row__name">%s</h3><div class="price-row__price">(.*?)</div>' % re.escape(name), home)
-        price, note, quote = m.group(1), biz[name], 'Quote' in m.group(1)
+        price, note, quote = m.group(1), biz[name], name == 'Brand &amp; Campaign'
     label = name if name != 'Couples' else 'Proposal &amp; Couples'
     return ('          <li class="price-row reveal"><h3 class="price-row__name">%s</h3><div class="price-row__price">%s</div>'
             '<p class="price-row__note">%s</p><a class="price-row__cta" href="#inquire" data-inquire data-session="%s">%s</a></li>'
@@ -114,18 +173,20 @@ def price_row(name, session):
 def build(pg):
     url = SITE + pg['slug'] + '/'
     img, alt, pos = pg['hero']
+    path = lambda f: f if '/' in f else 'images/' + f  # photos live in images/ unless a folder is given
+    img = path(img); og = pg.get('og', img)
     starts = [float(prices[n]['price'].strip('$').replace(',', '')) for n, _ in pg['price_rows'] if n in prices and prices[n]['price'].startswith('$')]
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": pg['service'], "serviceType": pg['service'], "url": url,
          "provider": {"@id": SITE + "#business"}, "areaServed": {"@type": "State", "name": "Rhode Island"},
-         "image": SITE + 'images/' + img, "description": html.unescape(pg['desc']),
-         **({"offers": {"@type": "Offer", "priceCurrency": "USD", "price": str(int(min(starts))), "url": url}} if starts else {})},
+         "image": SITE + og, "description": html.unescape(pg['desc']),
+         **({"offers": {"@type": "Offer", "priceCurrency": "USD", "price": str(int(starts[0])), "url": url}} if starts else {})},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Noka Photography", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": html.unescape(NAMES[pg['slug']]), "item": url}]}]}
     gallery = '\n'.join(
-        '          <figure class="reveal" style="--d:%d"><div class="mask"><img src="../images/%s" width="1000" height="1250" loading="lazy" decoding="async" alt="%s"></div></figure>'
-        % ((i % 3) * 120, f, esc(a)) for i, (f, a) in enumerate(pg['gallery']))
+        '          <figure class="reveal" style="--d:%d"><div class="mask"><img src="../%s" width="1000" height="1250" loading="lazy" decoding="async" alt="%s"></div></figure>'
+        % ((i % 3) * 120, path(f), esc(a)) for i, (f, a) in enumerate(pg['gallery']))
     quotes = '\n'.join(
         '          <figure class="quote reveal"><span class="quote__mark">“</span><blockquote class="quote__text" style="margin:0">%s</blockquote>'
         '<figcaption class="quote__by"><strong>%s</strong>%s</figcaption></figure>'
@@ -133,7 +194,7 @@ def build(pg):
     faq = '\n'.join(
         '          <div class="faq__item">\n            <h3><button class="faq__q" aria-expanded="false" aria-controls="a%d" id="q%d">%s<span class="faq__icon" aria-hidden="true"></span></button></h3>\n'
         '            <div class="faq__a" id="a%d" role="region" aria-labelledby="q%d"><div><p>%s</p></div></div>\n          </div>\n'
-        % (i, i, q, i, i, faqs[q]) for i, q in enumerate(pg['faqs'], 1))
+        % (i, i, q, i, i, a) for i, (q, a) in enumerate(((x, faqs[x]) if isinstance(x, str) else x for x in pg['faqs']), 1))
     form = form_section.replace('<option>%s</option>' % pg['session'], '<option selected>%s</option>' % pg['session'], 1)
     assert 'selected' in form, pg['session']
     form = form.replace('<span>11</span> Inquire', '<span>06</span> Inquire')
@@ -158,7 +219,7 @@ def build(pg):
   <meta property="og:title" content="{pg['title']}">
   <meta property="og:description" content="{pg['desc']}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}images/{img}">
+  <meta property="og:image" content="{SITE}{og}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
@@ -184,7 +245,7 @@ def build(pg):
     <section class="section section--ink svc-hero" aria-labelledby="svc-title">
       <div class="wrap about__grid">
         <figure class="about__figure">
-          <div class="mask is-in"><img src="../images/{img}" style="object-position:{pos}" width="1000" height="1250" fetchpriority="high" decoding="async" alt="{esc(alt)}"></div>
+          <div class="mask is-in"><img src="../{img}" style="object-position:{pos}" width="1000" height="1250" fetchpriority="high" decoding="async" alt="{esc(alt)}"></div>
         </figure>
         <div class="about__text">
           <p class="hero__kicker"><span>{pg['kicker'][0]}</span><span>{pg['kicker'][1]}</span></p>
@@ -282,6 +343,7 @@ def build(pg):
 
   <script src="../js/content.js"></script>
   <script src="../js/page.js" defer></script>
+  <script src="../js/motion.js" defer></script>
   <script>
     if (/(^|\\.)nokaphotography\\.com$/.test(location.hostname)) {{
       var gc = document.createElement('script');
