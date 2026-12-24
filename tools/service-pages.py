@@ -160,7 +160,10 @@ def build(pg):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{SITE}images/{img}">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script type="application/ld+json">
 {json.dumps(schema, indent=2, ensure_ascii=False)}
   </script>
