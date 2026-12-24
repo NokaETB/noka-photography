@@ -209,6 +209,7 @@ html.js .reveal.is-in {
 .intro__text .statement { margin-top: clamp(28px, 4vw, 52px); max-width: 22ch; }
 .intro__body { margin-top: clamp(32px, 4vw, 60px); max-width: 46ch; color: var(--mute); display: grid; gap: 1.1em; justify-items: start; }
 .intro__body .link-arrow { color: var(--ink); margin-top: .8em; }
+.intro__body a:not(.link-arrow) { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 .intro__figure { grid-column: 9 / 13; margin-top: clamp(0px, 8vw, 140px); }
 .intro__figure .mask { aspect-ratio: 2 / 3; }
 .intro__figure img { width: 100%; height: 100%; object-fit: cover; }

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nokaphotography.com/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://nokaphotography.com/img/sky-fall-1800.webp</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/img/curls-close-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/img/umbrella-1200.webp</image:loc></image:image>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://nokaphotography.com/proposals/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://nokaphotography.com/images/couple-04.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/couple-08.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/couple-09.jpg</image:loc></image:image>
@@ -85,7 +85,7 @@
   </url>
   <url>
     <loc>https://nokaphotography.com/family/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://nokaphotography.com/images/family-02.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/family-03.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/family-05.jpg</image:loc></image:image>
@@ -99,7 +99,7 @@
   </url>
   <url>
     <loc>https://nokaphotography.com/headshots/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://nokaphotography.com/images/studio-09.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/studio-03.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/studio-08.jpg</image:loc></image:image>
@@ -107,5 +107,47 @@
     <image:image><image:loc>https://nokaphotography.com/images/studio-01.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/signature-02.jpg</image:loc></image:image>
     <image:image><image:loc>https://nokaphotography.com/images/studio-02.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nokaphotography.com/portraits/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://nokaphotography.com/img/redhead-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/img/curls-close-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/portrait-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/img/smoke-suit-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/portrait-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/img/hair-river-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/portrait-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/img/lattice-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/portrait-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/portrait-10.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nokaphotography.com/maternity/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/maternity-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/family-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/family-05.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nokaphotography.com/boudoir/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://nokaphotography.com/img/bd-mirror-1067.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/img/bd-bath-1067.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/img/bd-chair-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/img/bd-kitchen-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/img/bd-heels-1067.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/img/bd-shelves-1067.webp</image:loc></image:image>
+    <image:image><image:loc>https://nokaphotography.com/images/boudoir-02.jpg</image:loc></image:image>
   </url>
 </urlset>

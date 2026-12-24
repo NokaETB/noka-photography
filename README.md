@@ -5,7 +5,8 @@ A fast, static website (HTML, CSS, JavaScript — no frameworks, no build step).
 ## The homepage (In focus)
 
 `index.html`, `css/home.css`, `js/home.js` and `img/` are the homepage. Its prices, reviews and questions are typed directly in `index.html`.
-Everything below about `js/content.js`, `css/styles.css` and `images/` now applies to the proposals, family and headshots pages. After a change there, run `node tools/prerender.js` and `python3 tools/service-pages.py`, and make the same price change in `index.html` (page text and the structured data at the top).
+The service pages (portraits, maternity, boudoir, proposals, family, headshots) share that design through `css/pages.css` and `js/pages.js`, and are built by `python3 tools/service-pages.py`. Their copy and photo choices are in that file. The header, footer, form and FAQ answers come from `index.html`, and prices and reviews from `js/content.js`, so re-run it after changing any of those. Make price changes in `index.html` too (page text and the structured data at the top).
+Everything below about `css/styles.css`, `js/site.js` and `tools/prerender.js` describes the old design, which is no longer used.
 
 ## Folder layout
 
