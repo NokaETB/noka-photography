@@ -109,8 +109,8 @@ PAGES = [
     faqs=['Can I choose my own location?', 'How many photos do I receive?', 'How long does editing take?', 'Do you travel?', 'What if I need to reschedule?'],
   ),
   dict(slug='family', color='#f6d987', session='Family',
-    title='Rhode Island Family &amp; Maternity Photographer | Noka Photography',
-    desc="Relaxed family, maternity and newborn sessions in Rhode Island. I direct every pose, so nobody has to. 30+ fully edited photos in 7 days. Family from $700.",
+    title='Rhode Island Family &amp; Newborn Photographer | Noka Photography',
+    desc="Relaxed family and newborn sessions in Providence and across Rhode Island. I direct every pose, so nobody has to. 30+ edited photos in 7 days. From $700.",
     h1='Rhode&nbsp;Island family photography',
     lede="Real hugs, little ones who won't sit still, and photos you'll actually want on the wall.",
     hero=('family-02.jpg', 'Dad with son on his shoulders and mom on a path in Rhode Island', '50% 35%'),
@@ -127,7 +127,7 @@ PAGES = [
   ),
   dict(slug='headshots', color='#8fb6c6', session='Headshots',
     title='Headshot, Branding &amp; Business Photographer in Rhode Island | Noka Photography',
-    desc="Professional headshots, team headshots at your office, business events and brand photography in Providence and across Rhode Island. Headshots from $200, teams $175 per person.",
+    desc="Professional headshots in Providence and across Rhode Island, for you or your whole team at your office. Headshots from $200, teams $175 per person.",
     h1='Headshots &amp; business photography in Rhode Island',
     lede="Look like you mean business. Headshots for you or your whole team, events captured with actual energy, and images for your brand.",
     hero=('studio-09.jpg', 'Big natural smile, simple studio headshot by Noka Photography', '50% 30%'),
@@ -144,6 +144,9 @@ PAGES = [
   ),
 ]
 NAMES = {'portraits': 'Portraits', 'maternity': 'Maternity', 'boudoir': 'Boudoir', 'proposals': 'Proposals', 'family': 'Family & newborn', 'headshots': 'Headshots & business'}
+# Same @id as the full entry on the homepage, with enough here for each page to stand on its own.
+BUSINESS = {k: v for k, v in json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.S).group(1))['@graph'][0].items()
+            if k in ('@type', '@id', 'name', 'alternateName', 'url', 'image', 'email', 'priceRange', 'address', 'sameAs')}
 ASK = {'portraits': 'Ask about portraits', 'maternity': 'Ask about maternity', 'boudoir': 'Ask about boudoir', 'proposals': 'Plan my proposal', 'family': 'Ask about families', 'headshots': 'Ask about headshots'}
 
 def photo(name, alt, sizes, pos='50% 50%', lazy=True):
@@ -175,7 +178,7 @@ def build(pg):
     first = prices[pg['price_rows'][0][0]]['price'].strip('$').replace(',', '')
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": pg['service'], "serviceType": pg['service'], "url": url,
-         "provider": {"@id": SITE + "#business"}, "areaServed": {"@type": "State", "name": "Rhode Island"},
+         "provider": BUSINESS, "areaServed": {"@type": "State", "name": "Rhode Island"},
          "image": SITE + og, "description": html.unescape(pg['desc']),
          "offers": {"@type": "Offer", "priceCurrency": "USD", "price": first, "url": url}},
         {"@type": "BreadcrumbList", "itemListElement": [
