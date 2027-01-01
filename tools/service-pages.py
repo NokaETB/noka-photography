@@ -158,7 +158,7 @@ PAGES = [
     wide=('img/veil', 'img/mansion'),
     gallery_head='Small guest list. Big feelings.',
     steps=["Send me your date, or just the season. Once your deposit holds it, we pick the spot and the time of day together.", "On the day you get married. I take care of the light, the timing and where to stand.",
-           "I edit 125+ photos and send your gallery online, ready to share with everyone who wasn't there.<!-- PLACEHOLDER: elopement delivery time and sneak peeks. Waiting on Zach to confirm; add nothing here until he does. -->"],
+           "I edit 125+ photos and send your gallery online within 3 weeks, ready to share with everyone who wasn't there."],
     extra="""<section class="hours" aria-labelledby="h-t"><h2 id="h-t">What two hours looks like</h2>
   <ol>
   <li><b>First</b><div><h3>The ceremony</h3><p>The walk up, the vows, the rings, the kiss. I stay quiet and out of the way.</p></div></li>
@@ -203,6 +203,7 @@ PAGES = [
           ('What if the weather turns?', 'We choose a backup spot while we plan, so rain isn’t a crisis. If it’s truly bad, we’ll work it out together. And grey skies make beautiful photos.'),
           ('Do we need a marriage license?', 'To be legally married, yes. You apply together at a city or town clerk, pay $24 and marry within 90 days. I’ll send you the checklist, and you’ll need an officiant and two witnesses on the day.'),
           ('Can you marry us?', 'No, I’m the one with the camera. I’ll help you find an officiant.'),
+          ('When do we get our photos?', 'Within 3 weeks. Your online gallery link arrives by email, with 125+ edited photos.'),
           ('Can we elope on a weekday?', 'Ask me. Popular spots are usually quieter midweek, so if your date is flexible, send me a couple of options and I’ll tell you what’s open.'),
           'Do you travel?'],
   ),
