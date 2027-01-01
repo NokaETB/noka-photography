@@ -106,3 +106,5 @@ html{-webkit-tap-highlight-color:transparent}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;padding:15px 0;font-size:clamp(21px,1.9vw,32px);letter-spacing:-.03em;line-height:1.2}.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-weight:300;line-height:1}.faq [open] summary::after{content:"\2212"}.faq summary:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.faq details p{max-width:36em;padding:2px 48px 26px 0}
 @media(max-width:1000px) and (orientation:portrait),(max-width:700px){.faq{display:block}.faq h2{margin-bottom:28px}}
+
+.rates li p a{text-underline-offset:4px}@media(max-width:700px){.bar .nav-more{display:none}}
