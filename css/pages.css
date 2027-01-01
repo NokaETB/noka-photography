@@ -1,4 +1,4 @@
-/* Service pages (portraits, maternity, boudoir, proposals, family, headshots). Loaded after home.css, which sets the type, header, reviews, steps, questions, form and viewer. */
+/* Service pages (portraits, maternity, boudoir, proposals, family, headshots, elopements). Loaded after home.css, which sets the type, header, reviews, steps, questions, form and viewer. */
 .page{--bb:#fff;--bc:#000;padding-top:var(--bar)}
 .page .bar,.page .bar:not(.past){background:var(--bb);color:var(--bc)}.page .bar .go,.page .bar:not(.past) .go{background:var(--bc);color:var(--bb)}.page .bar.past .toy{visibility:visible}
 .page section[id]{scroll-margin-top:var(--bar)}
@@ -18,3 +18,14 @@
   .cost li{display:block;padding-bottom:52px}.cost li b{display:block;margin-top:10px}
 }
 @media(max-width:700px){.work ul{grid-template-columns:1fr 1fr;gap:4px}.work .odd li:first-child{grid-column:1/-1}}
+
+/* elopements: wide photos in the grid, the two-hour timeline, planning help and places */
+.work .wide{grid-column:span 2}.work .wide button{aspect-ratio:auto;height:0;min-height:100%}
+.hours,.plan,.spots{padding:0 var(--g) 14vh}.hours h2,.plan h2,.spots h2{font-size:clamp(40px,5.4vw,100px)}.hours h3,.plan h3{font-size:clamp(26px,2.5vw,46px);line-height:1.1}.hours .note,.plan .note,.spots .note{max-width:36em;margin-top:26px}.plan a{text-underline-offset:4px}
+.hours ol{margin-top:7vh}.hours li{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,110px);padding-bottom:6vh}.hours b{font-weight:300;font-size:clamp(44px,5.4vw,100px);line-height:.9;letter-spacing:-.05em;color:#e8231a}.hours p,.plan p{max-width:34em;margin-top:12px}
+.plan>div{display:grid;grid-template-columns:5fr 7fr;gap:7vh clamp(36px,6vw,110px);grid-template-rows:auto 1fr;margin-top:7vh}.plan .list{grid-area:1/2/3/3}.plan ul{margin-top:8px;max-width:36em}.plan li{padding:13px 0;border-bottom:1px solid #0003}
+.spots{display:grid;grid-template-columns:42vw minmax(0,1fr);gap:clamp(36px,6vw,110px);padding-left:0;align-items:center}.spots img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.spots div>p{max-width:30em;margin-top:26px}.spots dl{margin:34px 0 0;max-width:34em}.spots dt{font-size:clamp(26px,2.5vw,46px);line-height:1.1;letter-spacing:-.03em}.spots dd{margin:8px 0 24px}.spots .solid{margin-top:26px}
+@media(max-width:1000px) and (orientation:portrait),(max-width:700px){
+  .hours li{display:block;padding-bottom:36px}.hours b{display:block;margin-bottom:10px}.plan>div{display:block}.plan>div>div{margin-bottom:44px}.spots{display:block;padding-left:0;padding-right:0}.spots>div{padding:36px var(--g) 0}
+}
+@media(max-width:700px){.work .wide button{aspect-ratio:3/2;height:auto;min-height:0}}
